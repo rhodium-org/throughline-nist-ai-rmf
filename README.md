@@ -9,6 +9,23 @@ This repository holds no application code. It is a directory of small YAML items
 permanent UIDs, validated by `tl check`. Consumers import it under a namespace and
 reference its outcomes as `airmf:SR-0007`.
 
+## Before you rely on this
+
+**This source is deliberately not ratified.** It is a transcription of a published
+standard, not expert advice. Nobody here has judged whether a clause is right for your work.
+
+You can borrow it as it stands while you explore. Before you rely on it in production,
+make your own copy, have someone qualified check and ratify the items you use, and point
+your project at a tag of that copy. `tl check --deep-strict` (throughline 6.4.0 or later)
+names the items that still need ratifying.
+[Adopting a published source](https://github.com/rhodium-org/throughline/blob/main/ADOPTING_SOURCES.md)
+gives the steps.
+
+- **Checking an outcome:** find its reference (`attrs.source_ref`, such as `GOVERN 1.1`)
+  in [NIST AI RMF 1.0](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/).
+- **Sharing your copy:** the NIST text is in the public domain in the United States. See
+  [NOTICE](NOTICE).
+
 ## Status
 
 A grounded graph of
@@ -82,7 +99,8 @@ same editions-as-tags model as `throughline-asvs`, `throughline-aisvs` and `thro
 In a consuming project's `throughline.toml`:
 
 ```toml
-[sources.airmf]
+[[sources]]
+namespace = "airmf"
 url = "https://github.com/rhodium-org/throughline-nist-ai-rmf"
 ref = "v1.0"
 ```
